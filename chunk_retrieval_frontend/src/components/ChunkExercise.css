@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+/* ===========================
+   GLOBAL SECTION
+=========================== */
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  font-family: "Inter", system-ui, sans-serif;
+  animation: fadeIn 0.6s ease-in-out;
+  font-size: 2.5rem;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: red;
+  font-weight: 700;
+}
+
+p {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* ===========================
+   INPUT & BUTTON
+=========================== */
+.query-input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.query-input:focus {
+  outline: none;
+  border-color: #04aa6d;
+  box-shadow: 0 0 0 3px rgba(4, 170, 109, 0.2);
+}
+
+.run-btn {
+  background: linear-gradient(135deg, #04aa6d, #028a58);
+  color: #fff;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.run-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(4, 170, 109, 0.4);
+}
+
+.run-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   RESULTS GRID
+=========================== */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ===========================
+   RESULT CARD
+=========================== */
+.result-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  animation: slideUp 0.5s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.result-card h3 {
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.result-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+/* ===========================
+   CHUNK BOX
+=========================== */
+.chunk-box {
+  background: #f9fafb;
+  border: 1px solid #04aa6d;
+  padding: 0.8rem;
+  margin-top: 0.7rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  animation: fadeIn 0.4s ease-in-out;
+  transition: transform 0.2s ease;
+}
+
+.chunk-box:hover {
+  transform: translateX(4px);
+}
+
+/* Chunk pre text */
+.chunk-box pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-top: 0.4rem;
+  font-family: monospace;
+  color: #374151;
+}
+
+/* ===========================
+   BEST RESULT BOX
+=========================== */
+.best-box {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  border: 1px solid #6ee7b7;
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+.best-box h3 {
+  margin-bottom: 0.5rem;
+  color: #065f46;
+}
+
+.confidence {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #04aa6d;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 rgba(4, 170, 109, 0.3);
+  }
+
+  to {
+    box-shadow: 0 0 25px rgba(4, 170, 109, 0.6);
+  }
+}
+
+/* ===========================
+   HOME PAGE
+=========================== */
+.home-container {
+  margin-top: 50px;
+  animation: fadeSlideIn 0.8s ease;
+}
+
+.home-title {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: blue;
+  text-align: center;
+  margin-bottom: 1.75rem;
+  background: linear-gradient(90deg, #ecf5f0, #8b7ba6, #94dd9a);
+  background-size: 200% auto;
+  /* -webkit-background-clip: text; */
+  /* -webkit-text-fill-color: transparent; */
+  animation: gradientShift 6s ease infinite, titleReveal 1s ease-out;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+
+  100% {
+    background-position: 0% center;
+  }
+}
+
+.home-card {
+  margin-top: 25px;
+  border: 1px solid #04aa6d;
+  animation: fadeSlideIn 0.9s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  color: #04aa6d;
+  font-weight: 500;
+}
+
+.chunk-list,
+.goal-list {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.chunk-list li,
+.goal-list li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+
+.start-link {
+  margin-top: 25px;
+  display: inline-block;
+  text-align: center;
+  color: blue;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.start-link:hover {
+  transform: translateX(6px);
+  color: blue;
+  font-size: 20px;
+
+}
+
+/* ===========================
+   MOBILE RESPONSIVENESS
+=========================== */
+@media (max-width: 768px) {
+  .section {
+    padding: 1.2rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .home-title {
+    font-size: 26px;
+  }
+
+  .home-card {
+    margin-top: 20px;
+  }
+
+  .start-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .chunk-box {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .home-title {
+    font-size: 22px;
+  }
+
+  .query-input {
+    font-size: 0.9rem;
+  }
+
+  .chunk-list,
+  .goal-list {
+    padding-left: 15px;
+  }
+
+  .result-card {
+    padding: 1rem;
+  }
+}
+
+/* ===========================
+   ADDITIONAL ENHANCEMENTS
+=========================== */
+.result-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.chunk-box:hover {
+  transform: translateX(4px) scale(1.005);
+}
+
+.run-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(4, 170, 109, 0.4);
+}
+
+.best-box {
+  animation: pulse 1.5s ease-in-out infinite alternate, glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 rgba(4, 170, 109, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(4, 170, 109, 0.4);
+  }
+
+  100% {
+    box-shadow: 0 0 25px rgba(4, 170, 109, 0.6);
+  }
+}
